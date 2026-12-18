@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-choose-site-import"
+description = "Enables the choose_site_import command without any pre-configured scope."
+commands.allow = ["choose_site_import"]
+
+[[permission]]
+identifier = "deny-choose-site-import"
+description = "Denies the choose_site_import command without any pre-configured scope."
+commands.deny = ["choose_site_import"]

@@ -1,0 +1,25 @@
+{
+  "name": "wp-static-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cloud:prepare": "python3 scripts/cloudflare.py prepare",
+    "cloud:dev": "python3 scripts/cloudflare.py dev",
+    "cloud:test": "python3 scripts/cloudflare.py test",
+    "cloud:remote-config": "python3 scripts/cloudflare.py remote-config",
+    "cloud:verify-remote": "python3 scripts/cloudflare.py verify-remote",
+    "cloud:account": "wrangler whoami",
+    "release:publish": "python3 scripts/release_cycle.py publish",
+    "release:cycle": "python3 scripts/release_cycle.py cycle",
+    "release:verify": "python3 scripts/release_cycle.py verify",
+    "test": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "studio": "python3 scripts/studio_server.py",
+    "studio:desktop": "python3 scripts/studio_desktop.py",
+    "studio:build": "python3 scripts/studio_desktop.py --build-only"
+  },
+  "devDependencies": {
+    "html-minifier-terser": "7.2.0",
+    "parse5": "7.3.0",
+    "wrangler": "4.130.0"
+  }
+}

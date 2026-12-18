@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-wordpress"
+description = "Enables the set_wordpress command without any pre-configured scope."
+commands.allow = ["set_wordpress"]
+
+[[permission]]
+identifier = "deny-set-wordpress"
+description = "Denies the set_wordpress command without any pre-configured scope."
+commands.deny = ["set_wordpress"]

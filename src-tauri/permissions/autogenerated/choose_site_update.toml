@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-choose-site-update"
+description = "Enables the choose_site_update command without any pre-configured scope."
+commands.allow = ["choose_site_update"]
+
+[[permission]]
+identifier = "deny-choose-site-update"
+description = "Denies the choose_site_update command without any pre-configured scope."
+commands.deny = ["choose_site_update"]

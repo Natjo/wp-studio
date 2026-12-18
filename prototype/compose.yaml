@@ -1,0 +1,77 @@
+# Local fixture only. Images are locked to the digests tested for this prototype.
+services:
+  database:
+    image: mariadb:11.4@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
+    environment:
+      MARIADB_DATABASE: studio
+      MARIADB_USER: studio
+      MARIADB_PASSWORD_FILE: /run/secrets/database_password
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/root_password
+    secrets: [database_password, root_password]
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    networks: [local]
+
+  wordpress:
+    image: wordpress:6.8.3-php8.3-apache@sha256:30bff39330d1693b0ce13d32fc9b7bb67193064f040b7d60d3494e136fa599d4
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${STUDIO_PORT:?Initialize with scripts/prototype.py}:80"
+    environment: &wordpress_environment
+      WORDPRESS_DB_HOST: database:3306
+      WORDPRESS_DB_NAME: studio
+      WORDPRESS_DB_USER: studio
+      WORDPRESS_DB_PASSWORD_FILE: /run/secrets/database_password
+      STUDIO_URL: "http://127.0.0.1:${STUDIO_PORT}"
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', getenv('STUDIO_URL'));
+        define('WP_SITEURL', getenv('STUDIO_URL'));
+        define('WP_ENVIRONMENT_TYPE', 'local');
+        define('DISALLOW_FILE_EDIT', true);
+        define('AUTOMATIC_UPDATER_DISABLED', true);
+        define('WP_AUTO_UPDATE_CORE', false);
+        define('DISABLE_WP_CRON', true);
+    secrets: [database_password]
+    volumes: &wordpress_volumes
+      - wordpress:/var/www/html
+      - ./wordpress/studio-fixture.php:/var/www/html/wp-content/mu-plugins/studio-fixture.php:ro
+      - ./wordpress/theme:/var/www/html/wp-content/themes/studio-fixture:ro
+      - ${STUDIO_ACF_DIR:?ACF missing}:/var/www/html/wp-content/plugins/advanced-custom-fields:ro
+    networks: [local]
+
+  cli:
+    image: wordpress:cli-2.12.0-php8.3@sha256:fc50189ac8d3256891d0d964f8d80cf62189eb6262f53c7fd8bfc40debd71029
+    user: "33:33"
+    profiles: [tools]
+    environment: *wordpress_environment
+    secrets: [database_password]
+    volumes:
+      - wordpress:/var/www/html
+      - ./wordpress/studio-fixture.php:/var/www/html/wp-content/mu-plugins/studio-fixture.php:ro
+      - ./wordpress/theme:/var/www/html/wp-content/themes/studio-fixture:ro
+      - ${STUDIO_ACF_DIR}:/var/www/html/wp-content/plugins/advanced-custom-fields:ro
+      - ./wordpress/seed.php:/opt/fixture/seed.php:ro
+      - ./wordpress/verify.php:/opt/fixture/verify.php:ro
+      - ./wordpress/inventory.php:/opt/fixture/inventory.php:ro
+      - ./wordpress/public-export.php:/opt/fixture/public-export.php:ro
+    networks: [local]
+
+volumes:
+  database:
+  wordpress:
+
+networks:
+  local:
+
+secrets:
+  database_password:
+    file: ${STUDIO_STATE_DIR}/database-password
+  root_password:
+    file: ${STUDIO_STATE_DIR}/root-password

@@ -1,0 +1,14 @@
+{
+  "delivery_format": 1,
+  "agency_id": "agency-main",
+  "service_id": "studio-private-api",
+  "project_id": "23f8f09d-ae39-4212-9a39-730f0fde967b",
+  "site": {
+    "id": "lonsdale-starter-2027",
+    "name": "Starter kit",
+    "subtitle": "Site de démonstration",
+    "public_origin": "https://example.com"
+  },
+  "runtime_format": 1,
+  "access_policy": "membership-required-v1"
+}

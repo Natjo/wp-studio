@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WP Static Studio</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Navigation de Studio">
+    <a class="brand" href="#wordpress" aria-label="Studio, WordPress"><span class="brand-mark">s<span>·</span></span><span>studio<span class="brand-sub">WORDPRESS, LIBÉRÉ.</span></span></a>
+    <div class="site-context">
+      <div class="site-identity"><span class="user-avatar" title="Compte utilisateur" aria-label="Compte utilisateur">JM</span><div class="site-picker">
+        <button id="site-select" type="button" class="site-select" aria-label="Changer de site" aria-haspopup="menu" aria-expanded="false" aria-controls="site-menu"><span id="site-select-name">Starter kit</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+        <div id="site-menu" class="site-menu" role="menu" aria-label="Sites" popover="manual">
+          <div id="site-menu-items" role="group" aria-label="Sites installés"></div>
+          <div class="site-menu-divider" role="separator"></div>
+          <button type="button" id="add-site" class="site-menu-add" role="menuitem" tabindex="-1"><span data-icon="plus"></span><span>Ajouter un site</span></button>
+        </div>
+      </div></div>
+      <div class="environment-buttons" hidden role="group" aria-label="Environnement du site"><button type="button" data-environment="local" hidden aria-pressed="true">Local</button><button type="button" data-environment="preprod" hidden aria-pressed="false" disabled>Préprod</button><button type="button" data-environment="recette" hidden aria-pressed="false" disabled>Recette</button><button type="button" data-environment="prod" hidden aria-pressed="false" disabled>Prod</button></div>
+    </div>
+    <p class="last-publication"><span>Dernière publication</span><time id="last-publication-date">Aucune publication confirmée</time></p>
+    <nav>
+      <a href="#wordpress" data-nav="wordpress"><span data-icon="edit"></span>WordPress</a>
+      <div class="wordpress-tools" aria-label="Commandes WordPress"><button class="wordpress-command" id="wordpress-reload">Actualiser WordPress</button><a class="wordpress-command" data-destination="local" href="#">Prévisualiser<span data-icon="external"></span></a><button class="wordpress-command" id="runtime-toggle" data-job-action="start">Démarrer la copie locale</button><button class="wordpress-command" id="refresh" title="Actualiser le statut"><span>Actualiser le statut</span><span data-icon="refresh"></span></button><button class="wordpress-command" id="migrate-runtime" hidden>Utiliser WordPress sans Docker</button></div>
+      <div class="sidebar-options"><label class="sidebar-option" for="html-minify"><span>Minifier le HTML</span><input id="html-minify" type="checkbox" role="switch" aria-describedby="html-minify-help"></label><p id="html-minify-help">À la prochaine publication.</p></div>
+      <div class="sidebar-publication"><button class="sidebar-publish" id="publish" data-job-action="publish"><span data-icon="upload"></span>Publier mon site</button><p id="publish-recovery" class="publish-recovery" hidden></p></div>
+      <a href="#history" data-nav="history"><span data-icon="history"></span>Historique<span id="history-count" class="nav-count">—</span></a>
+      <div class="site-update-tools">
+        <button class="wordpress-command" id="choose-site-update">Installer une évolution du site</button>
+        <input id="site-update-file" type="file" accept=".wpstudio" hidden>
+        <section id="site-update-review" class="site-update-review" aria-live="polite" hidden>
+          <strong id="site-update-version"></strong><p id="site-update-summary"></p>
+          <p>Vos contenus et médias sont conservés. Vous pourrez prévisualiser avant de publier.</p>
+          <div class="update-actions"><button id="confirm-site-update" class="update-confirm">Installer</button><button id="cancel-site-update" class="wordpress-command">Annuler</button></div>
+        </section>
+        <button class="wordpress-command" id="undo-site-update" hidden>Revenir au code précédent</button>
+        <button class="wordpress-command" id="recover-site-update" hidden>Rétablir l’installation interrompue</button>
+      </div>
+    </nav>
+    <div class="sidebar-feedback">
+      <section id="operation" class="operation" aria-live="polite" hidden><div class="operation-icon"><span data-icon="loader"></span></div><div class="operation-copy"><strong id="operation-title">Préparation</strong><span id="operation-message"></span><progress id="operation-progress" max="100" value="0"></progress></div><span id="operation-value"></span></section>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div><span class="breadcrumb" id="project-breadcrumb">Lonsdale</span><span class="crumb-separator">/</span><span id="current-section">WordPress</span></div></header>
+    <main id="main">
+      <section class="view" data-view="wordpress" hidden>
+        <article id="site-empty-state" class="empty-site" hidden><h1>Votre premier site.</h1><p>Ajoutez le paquet .wpstudio fourni par votre agence pour retrouver votre WordPress dans Studio.</p><button class="button dark" id="add-first-site">Ajouter un site</button></article>
+        <div id="wordpress-surface" class="wordpress-surface" role="region" aria-label="Administration WordPress intégrée" hidden></div>
+        <article class="panel editorial" id="wordpress-browser-fallback"><div><span class="large-icon" data-icon="edit"></span><h2>Votre administration WordPress.</h2><p>Dans l’application macOS, WordPress s’ouvre directement dans cet espace. Depuis cette version navigateur, ouvrez son administration dans un nouvel onglet.</p><div class="button-row"><a class="button dark" data-destination="admin" href="#">Ouvrir WordPress<span data-icon="external"></span></a><a class="button secondary" data-destination="local" href="#">Prévisualiser dans le navigateur</a></div></div></article>
+      </section>
+      <section class="view" data-view="history" hidden>
+        <div class="page-heading"><div><p class="eyebrow">GARDER LE FIL</p><h1>Chaque version compte<span class="heading-dot">.</span></h1><p class="page-intro">Retrouvez vos publications et restaurez une version vérifiée.</p></div></div>
+        <article class="panel history-panel"><div class="history-header"><h2>Vos publications</h2><span id="history-summary"></span></div><div id="history-list" class="history-list"><p class="empty">Chargement de l’historique…</p></div></article><p class="subtle-note">Restaurer une publication change le site en ligne. Votre contenu de travail reste sur cet ordinateur.</p>
+      </section>
+      <footer class="workspace-footer"><span><span class="footer-dot"></span>WP Static Studio <span class="footer-version">/ prototype local</span></span><span id="checked-at">Connexion à votre espace…</span></footer>
+    </main>
+  </div>
+  <dialog id="site-import-modal" class="site-import-modal" aria-labelledby="site-import-title">
+    <h2 id="site-import-title">Ajouter un site</h2>
+    <p class="import-intro">Choisissez le fichier .wpstudio fourni par votre agence.</p>
+    <input id="site-import-file" type="file" accept=".wpstudio" hidden>
+    <button id="site-import-choose" class="button secondary">Choisir un paquet</button>
+    <p id="site-import-error" class="import-error" role="alert" hidden></p>
+    <section id="site-import-review" class="site-import-review" hidden>
+      <h3 id="site-import-name"></h3><p id="site-import-url"></p>
+      <p class="import-verified"><span data-icon="check"></span>Signature et intégrité vérifiées</p>
+      <p id="site-import-runtime"></p><p id="site-import-note"></p>
+    </section>
+    <section id="site-import-progress" class="site-import-progress" aria-live="polite" hidden><span data-icon="loader"></span><p id="site-import-message"></p><progress id="site-import-bar" value="0" max="100" aria-label="Progression de l’installation"></progress></section>
+    <div class="import-actions"><button id="site-import-cancel" class="button secondary">Annuler</button><button id="site-import-confirm" class="button dark" hidden>Installer le site</button></div>
+  </dialog>
+  <dialog id="runtime-migration-modal" class="site-import-modal" aria-labelledby="runtime-migration-title">
+    <h2 id="runtime-migration-title">WordPress sans Docker</h2>
+    <p id="runtime-migration-description">Enregistrez votre page dans WordPress avant de continuer. Studio sauvegarde vos contenus, médias et comptes, puis vérifie le moteur intégré sur une copie de contrôle.</p>
+    <p>Votre site en ligne et votre historique de publication sont conservés.</p>
+    <div class="import-actions"><button id="runtime-migration-cancel" class="button secondary">Annuler</button><button id="runtime-migration-confirm" class="button dark">Continuer</button></div>
+  </dialog>
+  <dialog id="publication-modal" class="publication-modal" closedby="none" aria-labelledby="publication-modal-title" aria-describedby="publication-modal-message">
+    <div class="publication-modal-icon"><span data-icon="loader"></span></div>
+    <h2 id="publication-modal-title" tabindex="-1" autofocus>Publication de votre site</h2>
+    <p id="publication-modal-message" role="status" aria-live="polite"></p>
+    <div class="publication-modal-progress"><progress id="publication-modal-progress" max="100" value="0" aria-label="Progression de la publication"></progress><span id="publication-modal-value"></span></div>
+    <p id="publication-modal-hint" class="publication-modal-hint">Gardez Studio ouvert pendant la publication.</p>
+  </dialog>
+</body>
+</html>

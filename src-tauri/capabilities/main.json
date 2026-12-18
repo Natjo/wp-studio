@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Interface locale de Studio : actions fermées, aucune commande shell fournie par le frontend.",
+  "permissions": [
+    "core:default",
+    "allow-studio-request",
+    "allow-open-destination",
+    "allow-set-wordpress",
+    "allow-set-notification",
+    "allow-choose-site-update",
+    "allow-choose-site-import"
+  ],
+  "webviews": [
+    "main"
+  ]
+}

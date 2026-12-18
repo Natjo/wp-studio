@@ -1,0 +1,66 @@
+services:
+  database:
+    image: mariadb:11.4@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
+    environment:
+      MARIADB_DATABASE: studio
+      MARIADB_USER: studio
+      MARIADB_PASSWORD_FILE: /run/secrets/database_password
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/root_password
+    secrets: [database_password, root_password]
+    volumes: [database:/var/lib/mysql]
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  wordpress:
+    image: wordpress:6.8.3-php8.3-apache@sha256:30bff39330d1693b0ce13d32fc9b7bb67193064f040b7d60d3494e136fa599d4
+    depends_on:
+      database:
+        condition: service_healthy
+    ports: ["127.0.0.1:${STUDIO_PORT:?Initialize with scripts/starter.py}:80"]
+    environment: &wp_environment
+      WORDPRESS_DB_HOST: database:3306
+      WORDPRESS_DB_NAME: studio
+      WORDPRESS_DB_USER: studio
+      WORDPRESS_DB_PASSWORD_FILE: /run/secrets/database_password
+      STUDIO_URL: "http://127.0.0.1:${STUDIO_PORT}"
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', getenv('STUDIO_URL'));
+        define('WP_SITEURL', getenv('STUDIO_URL'));
+        define('WP_ENVIRONMENT_TYPE', 'local');
+        define('ENV_LOCAL', true);
+        define('ENV_PROD', false);
+        define('DISALLOW_FILE_EDIT', true);
+        define('DISALLOW_FILE_MODS', true);
+        define('AUTOMATIC_UPDATER_DISABLED', true);
+        define('WP_AUTO_UPDATE_CORE', false);
+        define('DISABLE_WP_CRON', true);
+    secrets: [database_password]
+    volumes:
+      - wordpress:/var/www/html
+      - ${STUDIO_CONTENT_DIR}:/var/www/html/wp-content
+
+  cli:
+    image: wordpress:cli-2.12.0-php8.3@sha256:fc50189ac8d3256891d0d964f8d80cf62189eb6262f53c7fd8bfc40debd71029
+    user: "33:33"
+    profiles: [tools]
+    environment: *wp_environment
+    secrets: [database_password, admin_password]
+    volumes:
+      - wordpress:/var/www/html
+      - ${STUDIO_CONTENT_DIR}:/var/www/html/wp-content
+      - ./:/opt/studio-starter:ro
+
+volumes:
+  database:
+  wordpress:
+
+secrets:
+  database_password:
+    file: ${STUDIO_STATE_DIR}/database-password
+  root_password:
+    file: ${STUDIO_STATE_DIR}/root-password
+  admin_password:
+    file: ${STUDIO_STATE_DIR}/admin-password

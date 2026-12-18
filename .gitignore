@@ -1,0 +1,9 @@
+.local/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.wrangler/
+.dev.vars*
+src-tauri/target/
+src-tauri/gen/schemas/

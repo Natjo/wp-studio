@@ -1,0 +1,11 @@
+/*
+Theme Name: Studio Fixture
+Version: 0.1.0
+Description: Thème PHP minimal du prototype local WP Static Studio.
+*/
+:root{font-family:system-ui,sans-serif;color:#242136;background:#f7f6fb;line-height:1.6}
+body{max-width:980px;margin:auto;padding:2rem}a{color:#5041a0}nav{display:flex;gap:1.5rem}
+main{margin:3rem 0}.news-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.card{background:white;border:1px solid #dedbe9;border-radius:12px;padding:1.25rem}
+img{max-width:100%;height:auto}.pagination{margin:2rem 0}.page-numbers{margin-right:1rem}
+footer{border-top:1px solid #dedbe9;padding-top:1rem;color:#615b75}button{padding:.75rem 1rem;cursor:pointer}

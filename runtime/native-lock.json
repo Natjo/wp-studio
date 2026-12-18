@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "platform": "darwin-arm64",
+  "minimum_macos": "15.0",
+  "sources": {
+    "mariadb@11.4": {
+      "version": "11.4.14",
+      "url": "https://ghcr.io/v2/homebrew/core/mariadb/11.4/blobs/sha256:a2ab3ccb6e557f21d17c091794805893bd03f3118b4701bb35145aef544768d8",
+      "sha256": "a2ab3ccb6e557f21d17c091794805893bd03f3118b4701bb35145aef544768d8",
+      "archive": "mariadb-11.4-11.4.14.tar.gz",
+      "prefix": "mariadb@11.4/11.4.14",
+      "license": "GPL-2.0-only",
+      "source": "https://archive.mariadb.org/mariadb-11.4.14/source/mariadb-11.4.14.tar.gz"
+    },
+    "pcre2": {
+      "version": "10.49",
+      "url": "https://ghcr.io/v2/homebrew/core/pcre2/blobs/sha256:0ec47d18c50f5770db2b3f07b5b85644284cc6ee8e07e23b11d2727e95932b77",
+      "sha256": "0ec47d18c50f5770db2b3f07b5b85644284cc6ee8e07e23b11d2727e95932b77",
+      "archive": "pcre2-10.49.tar.gz",
+      "prefix": "pcre2/10.49",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2"
+    },
+    "openssl@4": {
+      "version": "4.1.1",
+      "url": "https://ghcr.io/v2/homebrew/core/openssl/4/blobs/sha256:5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "sha256": "5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "archive": "openssl-4-4.1.1.tar.gz",
+      "prefix": "openssl@4/4.1.1",
+      "license": "Apache-2.0",
+      "source": "https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz"
+    },
+    "php": {
+      "version": "8.3.37",
+      "url": "https://dl.static-php.dev/v3/php-bin/bulk/php-8.3.37-cli-macos-aarch64.tar.gz",
+      "sha256": "aebd05bbd01d4627ee6e9dcd1adf4ebeed6ac947d85ee194ec188e5e52300ee2",
+      "archive": "php-8.3.37-bulk.tar.gz"
+    },
+    "wordpress": {
+      "version": "6.8.3",
+      "url": "https://wordpress.org/wordpress-6.8.3.tar.gz",
+      "sha256": "92da34c9960e64d1258652c1ef73c517f7e46ac6dfd2dfc75436d3855af46b0c",
+      "archive": "wordpress-6.8.3.tar.gz"
+    },
+    "wp-cli": {
+      "version": "2.12.0",
+      "url": "https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar",
+      "sha256": "ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c",
+      "archive": "wp-cli-2.12.0.phar"
+    }
+  }
+}

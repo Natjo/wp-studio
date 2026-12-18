@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/Natjo/starterkit-lonsdale-2027",
+  "commit": "8710d3561acef116ef8236d343e9607e8dc266dc",
+  "theme": "starterkit-lonsdale-2027",
+  "plugins": ["advanced-custom-fields-pro", "classic-editor", "wp-static", "wp-webp"],
+  "wordpress": "6.8.3",
+  "php": "8.3",
+  "mariadb": "11.4",
+  "runtime_format": 1
+}
